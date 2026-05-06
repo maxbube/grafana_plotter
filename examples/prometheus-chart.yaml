@@ -1,0 +1,23 @@
+datasource:
+  type: prometheus
+  # Replace this with your PMM server, for example:
+  # https://pmm.company.internal/prometheus
+  # https://192.0.2.10/prometheus
+  url: https://pmm.example.com/prometheus
+  bearer_token_env: PMM_API_KEY
+  tls_verify: false
+
+chart:
+  title: CPU Usage
+  output: out/cpu.png
+  width: 1200
+  height: 700
+  timezone: UTC
+  y_label: Percent
+  range:
+    from: now-6h
+    to: now
+  queries:
+    - legend: CPU busy
+      expr: 100 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100
+      step: 60s
