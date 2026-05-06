@@ -1,0 +1,39 @@
+datasource:
+  type: prometheus
+  # Replace this with your PMM server.
+  url: https://pmm.example.com/prometheus
+  bearer_token_env: PMM_API_KEY
+  tls_verify: false
+
+chart:
+  title: CPU Usage
+  output: out/node-cpu-usage.png
+  width: 1024
+  height: 576
+  timezone: UTC
+  display: stacked_area
+  y_unit: percent
+  y_min: 0
+  show_stats: true
+  range:
+    from: now-7d
+    to: now
+  queries:
+    - legend: iowait
+      expr: avg(rate(node_cpu_seconds_total{mode="iowait"}[5m])) * 100
+      step: 5m
+    - legend: nice
+      expr: avg(rate(node_cpu_seconds_total{mode="nice"}[5m])) * 100
+      step: 5m
+    - legend: softirq
+      expr: avg(rate(node_cpu_seconds_total{mode="softirq"}[5m])) * 100
+      step: 5m
+    - legend: steal
+      expr: avg(rate(node_cpu_seconds_total{mode="steal"}[5m])) * 100
+      step: 5m
+    - legend: system
+      expr: avg(rate(node_cpu_seconds_total{mode="system"}[5m])) * 100
+      step: 5m
+    - legend: user
+      expr: avg(rate(node_cpu_seconds_total{mode="user"}[5m])) * 100
+      step: 5m

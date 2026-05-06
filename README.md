@@ -20,11 +20,18 @@ Create a YAML config like [examples/prometheus-chart.yaml](examples/prometheus-c
 then run:
 
 ```shell
-grafana-plotter render examples/prometheus-chart.yaml
+grafana-plotter examples/prometheus-chart.yaml
 ```
 
 The command fetches each configured query for the requested time range and saves
 the image to `chart.output`.
+
+For a Grafana-like stacked CPU mode panel with percent ticks and a mean/max/min
+table, use [examples/pmm-node-cpu-usage.yaml](examples/pmm-node-cpu-usage.yaml):
+
+```shell
+grafana-plotter render examples/pmm-node-cpu-usage.yaml
+```
 
 ## Configuration
 
@@ -43,6 +50,7 @@ chart:
   height: 700
   timezone: UTC
   y_label: Percent
+  display: line
   range:
     from: now-6h
     to: now
@@ -55,6 +63,12 @@ chart:
 Supported time expressions are `now`, offsets like `now-6h`, Unix timestamps,
 and ISO 8601 timestamps. Query steps use compact durations like `30s`, `5m`, or
 `1h`.
+
+Chart display modes are `line`, `area`, and `stacked_area`. Set
+`y_unit: percent`, `y_min: 0`, and `show_stats: true` to get a Grafana-style
+percentage panel with a summary table below the graph. Leave `y_max` unset to
+scale the graph automatically to the highest recorded value; set it explicitly
+when you want a fixed upper bound such as `100`.
 
 For PMM, set `datasource.url` to the Prometheus API prefix, usually
 `https://<PMM_SERVER_URL>/prometheus`. The client appends

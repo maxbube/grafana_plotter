@@ -63,6 +63,11 @@ class ChartConfig(BaseModel):
     range: TimeRangeConfig
     queries: list[QueryConfig] = Field(min_length=1)
     y_label: str | None = None
+    display: Literal["line", "area", "stacked_area"] = "line"
+    y_unit: Literal["number", "percent"] = "number"
+    y_min: float | None = None
+    y_max: float | None = None
+    show_stats: bool = False
 
 
 class PlotterConfig(BaseModel):
